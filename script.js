@@ -30,6 +30,8 @@
     data: null,
     events: [],
     repos: [],
+    contributionData: [],
+    contributionError: false,
     repoQuery: "",
     repoLanguage: "all",
     repoSort: "updated",
@@ -248,6 +250,9 @@
     if (state.data) {
       renderGithubData(state.data, { animate: false, sync: state.sync || "live" });
     }
+    terminalWelcome();
+    if (state.contributionData && state.contributionData.length) renderContributionCalendar(state.contributionData);
+    else if (state.contributionError) renderContributionCalendar([], 0);
   }
 
   function setLanguage(lang) {
@@ -465,9 +470,267 @@
     });
   }
 
+  function renderFeaturedProjects(repos) {
+    const grid = $("#featuredGrid");
+    if (!grid) return;
+    const selected = (Array.isArray(repos) ? repos : []).slice().sort(function (a, b) {
+      const stars = (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0);
+      if (stars) return stars;
+      return new Date(b.pushed_at || b.updated_at || 0).getTime() - new Date(a.pushed_at || a.updated_at || 0).getTime();
+    }).slice(0, 3);
+    if (!selected.length) {
+      grid.innerHTML = '<div class="featured-placeholder">' + escapeHtml(t("featured.empty")) + '</div>';
+      return;
+    }
+    grid.innerHTML = selected.map(function (repo, index) {
+      const url = /^https:\/\/github\.com\//i.test(repo.html_url || "") ? repo.html_url : PROFILE;
+      const name = escapeHtml(repo.name || "Repository");
+      const description = escapeHtml(repo.description || t("repos.noDescription"));
+      const language = escapeHtml(repo.language || t("repos.noLanguage"));
+      const languageColor = LANG_COLORS[repo.language] || LANG_FALLBACK[index % LANG_FALLBACK.length];
+      const updated = repo.pushed_at || repo.updated_at || "";
+      return '<article class="featured-card spotlight">' +
+        '<div class="featured-card-top"><span>' + icon("layers") + ' ' + escapeHtml(t("featured.eyebrow")) + '</span><span>#0' + (index + 1) + '</span></div>' +
+        '<h3>' + name + '</h3><p>' + description + '</p>' +
+        '<div class="featured-card-meta"><span><i style="width:7px;height:7px;border-radius:50%;background:' + languageColor + '"></i>' + language + '</span><span>' + icon("star", true) + formatNumber(repo.stargazers_count || 0) + ' ' + escapeHtml(t("featured.stars")) + '</span><span>' + icon("fork") + formatNumber(repo.forks_count || 0) + '</span></div>' +
+        '<div class="featured-card-bottom"><span>' + escapeHtml(t("featured.updated")) + ' ' + escapeHtml(updated ? timeAgo(updated) : "—") + '</span><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(t("featured.open")) + ' ' + icon("arrow-up-right") + '</a></div>' +
+        '</article>';
+    }).join("");
+    initSpotlightForNewCards();
+  }
+
+  function renderDeveloperTimeline(events, repos) {
+    const list = $("#timelineList");
+    if (!list) return;
+    const items = [];
+    (events || []).forEach(function (event) {
+      items.push({ type: event.type, repo: event.repoShort || event.repo, repoFull: event.repo, at: event.at, url: event.url, ref: event.ref || "" });
+    });
+    (repos || []).forEach(function (repo) {
+      if (repo.created_at) {
+        const duplicateCreate = items.some(function (item) {
+          return item.repoFull === repo.full_name && item.type === "CreateEvent";
+        });
+        if (!duplicateCreate) items.push({ type: "RepositoryCreated", repo: repo.name, repoFull: repo.full_name, at: repo.created_at, url: repo.html_url });
+      }
+      if (repo.pushed_at) {
+        const recentPush = items.some(function (item) {
+          if (item.repoFull !== repo.full_name || item.type !== "PushEvent") return false;
+          return Math.abs(new Date(item.at).getTime() - new Date(repo.pushed_at).getTime()) < 36 * 60 * 60 * 1000;
+        });
+        if (!recentPush) items.push({ type: "RepositoryUpdated", repo: repo.name, repoFull: repo.full_name, at: repo.pushed_at, url: repo.html_url });
+      }
+    });
+    const seen = new Set();
+    const unique = items.filter(function (item) {
+      const day = String(item.at || "").slice(0, 10);
+      const key = [item.type, item.repoFull, day].join("|");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).sort(function (a, b) { return new Date(b.at || 0).getTime() - new Date(a.at || 0).getTime(); }).slice(0, 12);
+    if (!unique.length) {
+      list.innerHTML = '<div class="activity-empty">' + escapeHtml(t("activity.empty")) + '</div>';
+      return;
+    }
+    list.innerHTML = unique.map(function (item) {
+      let label = t("activity.event.other", { repo: item.repo || "GitHub" });
+      let iconName = "code";
+      let iconClass = "";
+      if (item.type === "PushEvent") { label = t("activity.event.push", { repo: item.repo }); iconName = "commit"; iconClass = "push"; }
+      else if (item.type === "ReleaseEvent") { label = t("activity.event.release", { repo: item.repo }); iconName = "tag"; iconClass = "release"; }
+      else if (item.type === "WatchEvent") { label = t("activity.event.watch", { repo: item.repo }); iconName = "star"; iconClass = "watch"; }
+      else if (item.type === "CreateEvent") { label = t("activity.event.create", { repo: item.repo, ref: item.ref || "repository" }); iconName = "sparkles"; }
+      else if (item.type === "RepositoryCreated") { label = t("timeline.repoCreated", { repo: item.repo }); iconName = "layers"; }
+      else if (item.type === "RepositoryUpdated") { label = t("timeline.repoUpdated", { repo: item.repo }); iconName = "commit"; iconClass = "push"; }
+      const href = /^https:\/\/github\.com\//i.test(item.url || "") ? item.url : PROFILE;
+      return '<a class="activity-item" href="' + escapeHtml(href) + '" target="_blank" rel="noopener">' +
+        '<span class="activity-icon ' + iconClass + '">' + icon(iconName, item.type === "WatchEvent") + '</span>' +
+        '<span class="activity-body"><strong>' + escapeHtml(label) + '</strong><span>' + escapeHtml(item.repoFull || item.repo || "GitHub") + ' · <time datetime="' + escapeHtml(item.at) + '" data-relative="' + escapeHtml(item.at) + '">' + escapeHtml(timeAgo(item.at)) + '</time></span></span>' +
+        icon("arrow-up-right", false, "activity-arrow") + '</a>';
+    }).join("");
+  }
+
+  function contributionLevel(count) {
+    const value = Number(count) || 0;
+    if (value <= 0) return 0;
+    if (value <= 2) return 1;
+    if (value <= 5) return 2;
+    if (value <= 9) return 3;
+    return 4;
+  }
+
+  function renderContributionCalendar(items, totalValue) {
+    const grid = $("#contributionGrid");
+    const months = $("#contributionMonths");
+    const total = $("#contributionTotal");
+    const status = $("#contributionStatus");
+    if (!grid) return;
+    const data = (Array.isArray(items) ? items : []).slice(-371);
+    if (!data.length) {
+      grid.innerHTML = '<div class="contribution-placeholder">' + escapeHtml(t("contrib.error")) + '</div>';
+      if (total) total.textContent = "—";
+      if (status) status.textContent = t("contrib.error");
+      return;
+    }
+    const firstDate = new Date(data[0].date + "T00:00:00Z");
+    const offset = (firstDate.getUTCDay() + 6) % 7;
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push('<span class="contribution-cell is-empty" aria-hidden="true"></span>');
+    data.forEach(function (day) {
+      const count = Number(day.count) || 0;
+      const level = Number.isFinite(Number(day.level)) ? Math.max(0, Math.min(4, Number(day.level))) : contributionLevel(count);
+      const label = t("contrib.cellLabel", { date: day.date, count: formatNumber(count) });
+      cells.push('<span class="contribution-cell" data-level="' + level + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '"></span>');
+    });
+    grid.innerHTML = cells.join("");
+    const sum = typeof totalValue === "number" ? totalValue : data.reduce(function (acc, day) { return acc + (Number(day.count) || 0); }, 0);
+    if (total) total.textContent = formatNumber(sum);
+    if (status) status.textContent = t("contrib.source");
+    if (months) {
+      const monthLabels = [];
+      let lastMonth = "";
+      data.forEach(function (day, index) {
+        const date = new Date(day.date + "T00:00:00Z");
+        const monthKey = day.date.slice(0, 7);
+        if (monthKey !== lastMonth) {
+          const label = new Intl.DateTimeFormat(locale(), { month: "short" }).format(date);
+          monthLabels.push({ index: index + offset, label: label });
+          lastMonth = monthKey;
+        }
+      });
+      const totalWeeks = Math.ceil((data.length + offset) / 7);
+      months.style.gridTemplateColumns = "repeat(" + totalWeeks + ", 11px)";
+      months.innerHTML = Array.from({ length: totalWeeks }, function (_, week) {
+        const label = monthLabels.find(function (item) { return Math.floor(item.index / 7) === week; });
+        return '<span>' + (label ? escapeHtml(label.label) : "") + '</span>';
+      }).join("");
+    }
+  }
+
+  async function loadContributionCalendar(force) {
+    const cacheKey = "mr-contributions-v1";
+    if (!force) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+        if (cached && Date.now() - cached.ts < 60 * 60 * 1000 && Array.isArray(cached.data)) {
+          state.contributionData = cached.data;
+          state.contributionError = false;
+          renderContributionCalendar(cached.data, cached.total);
+          return;
+        }
+      } catch (e) {}
+    }
+    const grid = $("#contributionGrid");
+    if (grid && !grid.dataset.loaded) grid.innerHTML = '<div class="contribution-placeholder">' + escapeHtml(t("contrib.loading")) + '</div>';
+    try {
+      const response = await fetch("https://github-contributions-api.jogruber.de/v4/" + USERNAME + "?y=last", { headers: { Accept: "application/json" }, cache: "no-store" });
+      if (!response.ok) throw new Error("Contribution API responded with " + response.status);
+      const payload = await response.json();
+      if (!payload || !Array.isArray(payload.contributions)) throw new Error("Invalid contribution response");
+      const values = payload.contributions;
+      state.contributionData = values;
+      state.contributionError = false;
+      const total = values.reduce(function (sum, day) { return sum + (Number(day.count) || 0); }, 0);
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: values, total: total })); } catch (e) {}
+      if (grid) grid.dataset.loaded = "true";
+      renderContributionCalendar(values, total);
+    } catch (error) {
+      state.contributionError = true;
+      if (grid) grid.dataset.loaded = "error";
+      renderContributionCalendar([], 0);
+    }
+  }
+
+  function terminalWrite(text, kind) {
+    const output = $("#terminalOutput");
+    if (!output) return;
+    const line = document.createElement("div");
+    line.className = "terminal-line" + (kind ? " " + kind : "");
+    line.textContent = String(text);
+    output.appendChild(line);
+    while (output.children.length > 45) output.removeChild(output.firstElementChild);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function terminalWelcome() {
+    const output = $("#terminalOutput");
+    if (!output) return;
+    output.innerHTML = "";
+    terminalWrite(t("terminal.welcome1"), "success");
+    terminalWrite(t("terminal.welcome2"), "muted");
+  }
+
+  function executeTerminalCommand(raw) {
+    const command = String(raw || "").trim();
+    if (!command) return;
+    terminalWrite("mohammad@portfolio:~$ " + command, "command");
+    const parts = command.toLowerCase().split(/\s+/);
+    const action = parts[0];
+    const repos = state.repos || [];
+    const data = state.data || FALLBACK;
+    const user = data.user || FALLBACK.user;
+    if (action === "clear") { terminalWelcome(); return; }
+    if (action === "help") {
+      terminalWrite(t("terminal.help"), "success");
+      terminalWrite(t("terminal.helpList"), "muted");
+    } else if (action === "whoami") {
+      terminalWrite(t("terminal.whoami"), "success");
+    } else if (action === "about") {
+      terminalWrite(t("terminal.about"));
+    } else if (action === "projects") {
+      terminalWrite(t("terminal.projects"), "success");
+      const ordered = repos.slice().sort(function (a, b) { return (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0); }).slice(0, 10);
+      if (!ordered.length) terminalWrite(t("terminal.noProjects"), "muted");
+      ordered.forEach(function (repo) { terminalWrite("• " + repo.name + "  ★ " + (repo.stargazers_count || 0)); });
+    } else if (action === "stats") {
+      terminalWrite(t("terminal.stats"), "success");
+      terminalWrite("Repositories: " + repos.length + " | Stars: " + repos.reduce(function (sum, r) { return sum + (Number(r.stargazers_count) || 0); }, 0) + " | Followers: " + (user.followers || 0) + " | Forks: " + repos.reduce(function (sum, r) { return sum + (Number(r.forks_count) || 0); }, 0));
+    } else if (action === "languages") {
+      const langs = Array.from(new Set(repos.map(function (repo) { return repo.language; }).filter(Boolean))).sort();
+      terminalWrite(t("terminal.languages"), "success");
+      terminalWrite(langs.length ? langs.join(" · ") : t("repos.noLanguages"));
+    } else if (action === "contact") {
+      terminalWrite(t("terminal.contact"), "success");
+    } else {
+      terminalWrite(t("terminal.unknown"), "error");
+    }
+  }
+
+  function initTerminal() {
+    const form = $("#terminalForm");
+    const input = $("#terminalInput");
+    if (!form || !input || form.dataset.ready) return;
+    form.dataset.ready = "true";
+    terminalWelcome();
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const command = input.value;
+      input.value = "";
+      executeTerminalCommand(command);
+    });
+  }
+
+  function initPageLoader() {
+    const loader = $("#pageLoader");
+    if (!loader) return;
+    let hidden = false;
+    function hide() {
+      if (hidden) return;
+      hidden = true;
+      loader.classList.add("is-hidden");
+      document.body.classList.add("page-ready");
+      setTimeout(function () { loader.remove(); }, 650);
+    }
+    window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 2600);
+    if (document.readyState === "complete") setTimeout(hide, 120);
+    window.addEventListener("pageshow", function (event) { if (event.persisted) hide(); });
+  }
+
   function initSpotlightForNewCards() {
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    $$(".repo-card.spotlight:not([data-spotlight-ready])").forEach(function (card) {
+    $$(".repo-card.spotlight:not([data-spotlight-ready]), .featured-card.spotlight:not([data-spotlight-ready])").forEach(function (card) {
       card.dataset.spotlightReady = "true";
       card.addEventListener("pointermove", function (event) {
         const rect = card.getBoundingClientRect();
@@ -548,6 +811,8 @@
       repos: repos.length,
       stars: stars,
       followers: user.followers || 0,
+      following: user.following || 0,
+      gists: user.public_gists || 0,
       forks: repos.reduce(function (sum, item) { return sum + (Number(item.forks_count) || 0); }, 0),
       issues: repos.reduce(function (sum, item) { return sum + (Number(item.open_issues_count) || 0); }, 0),
       languagesCount: languagesCount,
@@ -555,6 +820,11 @@
       updated: updated,
       latestActivity: latestActivityText(events)
     };
+
+    $$("[data-live-stat]").forEach(function (el) {
+      const key = el.getAttribute("data-live-stat");
+      if (Object.prototype.hasOwnProperty.call(stats, key)) el.textContent = formatNumber(stats[key]);
+    });
 
     $$("[data-gh]").forEach(function (el) {
       const key = el.getAttribute("data-gh");
@@ -589,7 +859,8 @@
 
     renderLanguages(repos);
     renderRepositories(repos);
-    renderActivity(events);
+    renderFeaturedProjects(repos);
+    renderDeveloperTimeline(events, repos);
     refreshRelativeTimes();
 
     $$("[data-profile-link]").forEach(function (link) {
@@ -700,7 +971,9 @@
     return [
       { id: "about", group: "nav", label: t("palette.about"), icon: "layers", hint: "#about", run: function () { goTo("#about"); } },
       { id: "work", group: "nav", label: t("palette.work"), icon: "code", hint: "#work", run: function () { goTo("#work"); } },
-      { id: "activity", group: "nav", label: t("palette.activity"), icon: "commit", hint: "#activity", run: function () { goTo("#activity"); } },
+      { id: "contributions", group: "nav", label: t("palette.contributions"), icon: "calendar", hint: "#contributions", run: function () { goTo("#contributions"); } },
+      { id: "terminal", group: "nav", label: t("palette.terminal"), icon: "terminal", hint: "#terminal", run: function () { goTo("#terminal"); const input = $("#terminalInput"); if (input) input.focus(); } },
+      { id: "activity", group: "nav", label: t("palette.activity"), icon: "commit", hint: "#timeline", run: function () { goTo("#timeline"); } },
       { id: "contact", group: "nav", label: t("palette.contact"), icon: "arrow-up-right", hint: "#contact", run: function () { goTo("#contact"); } },
       { id: "theme", group: "actions", label: t("palette.theme"), icon: state.theme === "dark" ? "sun" : "moon", hint: state.theme === "dark" ? "☀" : "☾", run: toggleTheme },
       { id: "lang", group: "actions", label: t("palette.lang"), icon: "sparkles", hint: state.lang === "en" ? "فا" : "EN", run: function () { setLanguage(state.lang === "en" ? "fa" : "en"); } },
@@ -885,7 +1158,7 @@
   function initScroll() {
     const header = $("#siteHeader");
     const bar = $("#scrollBar");
-    const sections = ["about", "work", "activity", "contact"].map(function (id) {
+    const sections = ["about", "work", "contributions", "terminal", "timeline", "contact"].map(function (id) {
       return document.getElementById(id);
     }).filter(Boolean);
     const navLinks = $$(".nav a[data-nav]");
@@ -1150,9 +1423,11 @@
 
     initRepoControls();
     initCopyButtons();
+    initTerminal();
   }
 
   function init() {
+    initPageLoader();
     initTheme();
     initLanguage();
     initMarquee();
@@ -1166,6 +1441,7 @@
     initKbdHints();
     initEvents();
     loadGithub(false);
+    loadContributionCalendar(false);
   }
 
   if (document.readyState === "loading") {
