@@ -1,77 +1,422 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohammad Roozdar | Developer</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #050816;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      display: grid;
-      place-items: center;
-      text-align: center;
-    }
-
-    main { padding: 30px; }
-
-    h1 {
-      font-size: clamp(35px, 8vw, 65px);
-      color: #00eaff;
-      text-shadow: 0 0 25px #00eaff;
-    }
-
-    p { color: #aab5ce; line-height: 1.8; }
-
-    .tag {
-      display: inline-block;
-      margin: 7px;
-      padding: 12px 17px;
-      border: 1px solid #00eaff;
-      border-radius: 9px;
-      color: #00eaff;
-      background: #0b1425;
-    }
-
-    a { color: #fff; text-decoration: none; }
-
-    footer { margin-top: 40px; color: #71809c; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohammad Roozdar — Backend Developer</title>
+<meta name="description" content="Mohammad Roozdar — backend developer working with C, C++, C#, Pawn and PHP. Explore all public GitHub repositories." />
+<meta name="theme-color" content="#06070d" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mohammad Roozdar — Backend Developer" />
+<meta property="og:description" content="Backend developer working with C, C++, C#, Pawn and PHP." />
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/314387649?v=4" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script>
+  (function () {
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("mr-theme");
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mohammad Roozdar","url":"https://github.com/Mohammad-Roozdar","sameAs":["https://github.com/Mohammad-Roozdar"],"jobTitle":"Backend Developer","address":{"@type":"PostalAddress","addressLocality":"Bandar Abbas","addressCountry":"IR"},"knowsAbout":["C","C++","C#","Pawn","PHP","Backend Development","Open Source"]}
+</script>
 </head>
-
 <body>
-  <main>
-    <p>⚡ WELCOME TO MY DIGITAL WORLD</p>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-    <h1>MOHAMMAD ROOZDAR</h1>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96L12 2.6Z"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 8.5a9 9 0 0 1-9 8"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42Z"/><circle cx="7.5" cy="7.5" r=".6"/></symbol>
+  <symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M3 12h5.8M15.2 12H21"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 0 0 0-6Z"/></symbol>
+</svg>
 
-    <h2>Backend Developer</h2>
-
-    <p>
-      Building powerful systems.<br>
-      Writing clean code. Never stop learning.
-    </p>
-
-    <div>
-      <span class="tag">C / C++ / C#</span>
-      <span class="tag">PAWN</span>
-      <span class="tag">BACKEND</span>
-    </div>
-
-    <p>
-      <a href="https://github.com/Mohammad-Roozdar">
-        🐙 Visit My GitHub
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Mohammad — home">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Mohammad<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+      <a href="#work" data-nav="work" data-i18n="nav.work">Repositories</a>
+      <a href="#activity" data-nav="activity" data-i18n="nav.activity">Activity</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn palette-trigger" id="paletteTrigger" type="button" data-i18n-aria-label="a11y.search" aria-label="Open command palette">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <kbd data-kbd="palette">Ctrl K</kbd>
+      </button>
+      <button class="lang-toggle" id="langToggle" type="button" data-i18n-aria-label="a11y.lang" aria-label="Switch language">
+        <span data-lang-opt="en">EN</span><span data-lang-opt="fa">فا</span>
+      </button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" data-i18n-aria-label="a11y.theme" aria-label="Toggle theme">
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-sm btn-github" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link>
+        <svg class="icon icon-fill"><use href="#i-github"/></svg>
+        <span data-i18n="nav.github">GitHub</span>
+        <span class="gh-stars"><svg class="icon icon-fill"><use href="#i-star"/></svg><span data-gh="stars">1</span></span>
       </a>
-    </p>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria-label="a11y.menu" aria-label="Open menu">
+        <svg class="icon icon-menu"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-    <footer>© 2026 Mohammad Roozdar | SYSTEM ONLINE</footer>
-  </main>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#activity" data-i18n="nav.activity">Activity</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a class="btn btn-primary" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link>
+      <svg class="icon icon-fill"><use href="#i-github"/></svg><span data-i18n="nav.github">GitHub</span>
+    </a>
+    <div class="mobile-time"><svg class="icon"><use href="#i-clock"/></svg><span data-clock>--:--:--</span><span data-i18n="contact.timezone">GMT+3:30</span></div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="aurora" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill reveal" style="--delay:.02s">
+          <span class="live-dot"></span><span data-i18n="hero.status">Open to collaboration</span>
+          <span class="status-sep"></span><span class="status-loc" data-i18n="hero.locationShort">Bandar Abbas, IR</span>
+        </div>
+        <h1 class="hero-title reveal" id="heroTitle" data-i18n-html="hero.title" style="--delay:.06s">I build <span class="grad">reliable systems</span><br>with clean code.</h1>
+        <p class="hero-sub reveal" data-i18n="hero.sub" style="--delay:.12s">I'm Mohammad — a backend developer who enjoys building reliable systems, developer tools and open-source projects with the C family and Pawn.</p>
+        <div class="type-line reveal" style="--delay:.16s" aria-hidden="true">
+          <span class="prompt">&gt;</span><span class="typewriter" id="typewriter"></span><span class="caret"></span>
+        </div>
+        <div class="hero-actions reveal" style="--delay:.2s">
+          <a class="btn btn-primary" href="#work"><span data-i18n="hero.ctaWork">Explore the work</span><svg class="icon"><use href="#i-arrow-down"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link>
+            <svg class="icon icon-fill"><use href="#i-github"/></svg><span data-i18n="hero.ctaGithub">GitHub profile</span><svg class="icon"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+        <dl class="hero-stats reveal" style="--delay:.26s">
+          <div><dt data-i18n="stats.repos">Public repos</dt><dd data-gh="repos" data-counter>00</dd></div>
+          <div><dt data-i18n="stats.stars">Stars earned</dt><dd data-gh="stars" data-counter>00</dd></div>
+          <div><dt data-i18n="stats.languages">Languages</dt><dd class="stat-version" data-gh="languagesCount">—</dd></div>
+          <div><dt data-i18n="stats.location">Based in</dt><dd class="stat-location" data-i18n="stats.locationValue">Bandar Abbas, IR</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal" style="--delay:.18s">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-orbit" aria-hidden="true"><span class="orbit-dot d1"></span><span class="orbit-dot d2"></span></div>
+        <article class="profile-card spotlight" data-tilt>
+          <div class="profile-head">
+            <div class="avatar-wrap">
+              <img src="assets/avatar.jpg" alt="Mohammad Roozdar" width="152" height="152" data-avatar />
+              <span class="avatar-fallback" aria-hidden="true">M</span>
+              <span class="avatar-status"></span>
+            </div>
+            <div class="profile-id">
+              <h2>Mohammad Roozdar</h2>
+              <a href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" class="profile-handle">@Mohammad-Roozdar</a>
+              <p class="profile-role" data-i18n="hero.card.role">Backend developer</p>
+            </div>
+          </div>
+          <p class="profile-bio" data-i18n="hero.card.bio">Focused on performance, clean configs and developer experience.</p>
+          <div class="profile-now"><span class="live-dot"></span><span data-i18n="hero.card.currently">Current focus</span><strong data-i18n="hero.card.focus">Backend systems & open source</strong></div>
+          <div class="profile-stats">
+            <div><strong data-gh="repos">0</strong><span data-i18n="hero.card.repos">Repos</span></div>
+            <div><strong data-gh="stars">0</strong><span data-i18n="hero.card.stars">Stars</span></div>
+            <div><strong data-gh="followers">0</strong><span data-i18n="hero.card.followers">Followers</span></div>
+          </div>
+          <a class="profile-latest" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link>
+            <span class="latest-top"><span class="live-dot"></span><span data-i18n="hero.card.latest">Latest from GitHub</span></span>
+            <span class="latest-text" data-gh="latestActivity">Latest GitHub activity</span>
+            <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <div class="profile-foot">
+            <span><svg class="icon"><use href="#i-map-pin"/></svg><span data-i18n="hero.location">Bandar Abbas, Iran</span></span>
+            <span class="sync-badge" data-sync-state><span class="live-dot"></span><span data-sync-label>Live</span></span>
+          </div>
+        </article>
+        <div class="float-chip chip-php"><span class="chip-dot" style="--c:#8b9dff"></span>PHP 8.1+</div>
+        <div class="float-chip chip-cfamily"><span class="chip-dot" style="--c:#34d399"></span>C · C++ · C#</div>
+        <div class="float-chip chip-mit"><span class="chip-dot" style="--c:#fbbf24"></span>Open source</div>
+        <div class="scroll-hint"><span class="mouse"><i></i></span><span data-i18n="hero.scroll">Scroll to explore</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">PHP 8.1+</span><span class="marquee-dot"></span>
+      <span class="marquee-item">C / C++ / C#</span><span class="marquee-dot"></span>
+      <span class="marquee-item">MySQL</span><span class="marquee-dot"></span>
+      <span class="marquee-item">Composer</span><span class="marquee-dot"></span>
+      <span class="marquee-item">Git</span><span class="marquee-dot"></span>
+      <span class="marquee-item">Linux</span><span class="marquee-dot"></span>
+      <span class="marquee-item">Pawn</span><span class="marquee-dot"></span>
+      <span class="marquee-item">REST APIs</span><span class="marquee-dot"></span>
+      <span class="marquee-item">GitHub Actions</span><span class="marquee-dot"></span>
+      <span class="marquee-item">Open Source</span><span class="marquee-dot"></span>
+    </div>
+  </div>
+
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow"><span class="eyebrow-num">01</span><span data-i18n="about.eyebrow">About</span></span>
+        <h2 id="aboutTitle" data-i18n-html="about.title">Small footprint. <span class="grad">Big impact.</span></h2>
+        <p data-i18n="about.sub">A developer who cares about the milliseconds.</p>
+      </header>
+      <div class="bento">
+        <article class="bento-card span-7 spotlight reveal">
+          <span class="card-kicker" data-i18n="about.kicker">Hello, I'm Mohammad</span>
+          <h3 data-i18n="about.cardTitle">I make server software that gets out of the way.</h3>
+          <p data-i18n="about.p1">I’m a self-driven backend developer from Bandar Abbas, Iran. I enjoy solving practical problems, designing reliable services and writing code that stays maintainable as projects grow.</p>
+          <p data-i18n="about.p2">My main interests are backend development, the C family of languages and Pawn. I like exploring new ideas, improving performance and sharing useful tools through open source.</p>
+          <div class="signature"><span class="sig-line"></span><span data-i18n="about.signature">— Mohammad, Bandar Abbas</span></div>
+        </article>
+        <article class="bento-card span-5 now-card spotlight reveal">
+          <div class="now-badge"><span class="live-dot"></span><span data-i18n="about.now.label">Current focus</span></div>
+          <h3 data-i18n="about.now.title">Building useful things.</h3>
+          <p data-i18n="about.now.desc">Exploring backend architecture, efficient code and developer-focused open-source tools.</p>
+          <div class="now-progress"><span></span></div>
+          <div class="now-specs">
+            <div><span data-i18n="about.now.focus">Focus</span><strong>Backend</strong></div>
+            <div><span data-i18n="about.now.languages">Languages</span><strong>C · C++ · C#</strong></div>
+            <div><span data-i18n="about.now.also">Also</span><strong>Pawn · PHP</strong></div>
+          </div>
+          <a class="text-link" href="#work"><span data-i18n="about.now.cta">Explore repositories</span><svg class="icon flip-rtl"><use href="#i-arrow-right"/></svg></a>
+        </article>
+        <article class="bento-card span-5 stack-card spotlight reveal">
+          <h3 data-i18n="about.stack.title">Toolbox</h3>
+          <p class="card-sub" data-i18n="about.stack.sub">The tools I reach for.</p>
+          <div class="stack-group"><span class="stack-label" data-i18n="about.stack.language">Languages</span><div class="chips"><span class="chip"><i style="--c:#659ad2"></i>C</span><span class="chip"><i style="--c:#f34b7d"></i>C++</span><span class="chip"><i style="--c:#8b9dff"></i>C#</span><span class="chip"><i style="--c:#22d3ee"></i>Pawn</span><span class="chip"><i style="--c:#777bb3"></i>PHP</span></div></div>
+          <div class="stack-group"><span class="stack-label" data-i18n="about.stack.runtime">Backend</span><div class="chips"><span class="chip"><i style="--c:#34d399"></i>PHP</span><span class="chip"><i style="--c:#22d3ee"></i>MySQL</span><span class="chip"><i style="--c:#a78bfa"></i>SQLite</span></div></div>
+          <div class="stack-group"><span class="stack-label" data-i18n="about.stack.workflow">Workflow</span><div class="chips"><span class="chip"><i style="--c:#f97316"></i>Git</span><span class="chip"><i style="--c:#a78bfa"></i>Composer</span><span class="chip"><i style="--c:#fbbf24"></i>Linux</span><span class="chip"><i style="--c:#e5e7eb"></i>GitHub Actions</span></div></div>
+        </article>
+        <article class="bento-card span-7 principles spotlight reveal">
+          <h3 data-i18n="about.principles.title">How I build</h3>
+          <div class="principle"><span class="principle-num">01</span><div><strong data-i18n="about.principles.1.title">Performance first</strong><p data-i18n="about.principles.1.text">Incremental updates and async work. The server tick budget is sacred.</p></div></div>
+          <div class="principle"><span class="principle-num">02</span><div><strong data-i18n="about.principles.2.title">Clean architecture</strong><p data-i18n="about.principles.2.text">Readable structure, clear responsibilities and maintainable code.</p></div></div>
+          <div class="principle"><span class="principle-num">03</span><div><strong data-i18n="about.principles.3.title">Developer experience</strong><p data-i18n="about.principles.3.text">Clear configs, documented APIs, runtime debug and migration paths.</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section work-section" id="work" aria-labelledby="workTitle">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow"><span class="eyebrow-num">02</span><span data-i18n="work.eyebrow">Open source</span></span>
+        <h2 id="workTitle" data-i18n-html="work.title">All repositories. <span class="grad">One place.</span></h2>
+        <p data-i18n="work.sub">Explore every public repository from my GitHub profile, automatically synced with GitHub.</p>
+      </header>
+
+      <div class="repo-toolbar reveal">
+        <label class="repo-search">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="repoSearch" type="search" autocomplete="off" spellcheck="false"
+                 data-i18n-placeholder="repos.searchPlaceholder" placeholder="Search repositories..." />
+        </label>
+        <label class="repo-select-wrap">
+          <span class="sr-only" data-i18n="repos.languageLabel">Filter by language</span>
+          <select id="repoLanguage" aria-label="Filter by language">
+            <option value="all" data-i18n="repos.languageAll">All languages</option>
+          </select>
+        </label>
+        <label class="repo-select-wrap">
+          <span class="sr-only" data-i18n="repos.sortLabel">Sort repositories</span>
+          <select id="repoSort" aria-label="Sort repositories">
+            <option value="updated" data-i18n="repos.sortUpdated">Recently updated</option>
+            <option value="stars" data-i18n="repos.sortStars">Most stars</option>
+            <option value="name" data-i18n="repos.sortName">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="repo-results-head">
+        <span class="pill pill-live"><span class="live-dot"></span><span id="repoCount" data-i18n="repos.loading">Loading public repositories</span></span>
+        <span class="repo-results-note" data-i18n="repos.liveNote">Live from GitHub API</span>
+      </div>
+
+      <div class="repo-grid" id="repoGrid" aria-live="polite">
+        <div class="repo-loading"><span class="live-dot"></span><span data-i18n="repos.loading">Loading public repositories</span></div>
+      </div>
+
+      <a class="github-strip spotlight reveal" href="https://github.com/Mohammad-Roozdar?tab=repositories" target="_blank" rel="noopener" data-profile-link>
+        <span class="github-strip-icon"><svg class="icon icon-fill"><use href="#i-github"/></svg></span>
+        <span class="github-strip-text"><strong data-i18n="work.more.title">See everything on GitHub</strong><span><strong data-gh="repos">0</strong> <span data-i18n="work.more.repos">public repositories</span> · <span data-i18n="work.more.note">updated automatically.</span></span></span>
+        <span class="github-strip-cta"><span>@Mohammad-Roozdar</span><svg class="icon flip-rtl"><use href="#i-arrow-right"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section activity-section" id="activity" aria-labelledby="activityTitle">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow"><span class="eyebrow-num">03</span><span data-i18n="activity.eyebrow">Live from GitHub</span></span>
+        <h2 id="activityTitle" data-i18n-html="activity.title">Built <span class="grad">in public.</span></h2>
+        <p data-i18n="activity.sub">Pushes, releases and everything in between — pulled straight from the GitHub API.</p>
+      </header>
+      <div class="activity-grid">
+        <div class="activity-card card reveal">
+          <div class="card-head">
+            <div class="card-head-title"><span class="pill pill-live"><span class="live-dot"></span><span data-i18n="activity.live">Live feed</span></span><h3 data-i18n="activity.recent">Recent activity</h3></div>
+            <div class="card-head-actions">
+              <span class="sync-state" data-sync-state><span class="live-dot"></span><span data-sync-label>Live</span></span>
+              <button class="icon-btn" type="button" id="refreshActivity" data-i18n-aria-label="activity.refresh" aria-label="Refresh GitHub activity"><svg class="icon"><use href="#i-refresh"/></svg></button>
+            </div>
+          </div>
+          <div class="timeline" id="activityList" aria-live="polite"><div class="activity-empty" data-i18n="activity.loading">Loading recent public activity…</div></div>
+          <a class="timeline-foot" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link><span data-i18n="activity.viewAll">View all activity on GitHub</span><svg class="icon flip-rtl"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <aside class="snapshot-card card reveal">
+          <div class="snapshot-head">
+            <div class="snapshot-avatar"><img src="assets/avatar.jpg" alt="Mohammad Roozdar" width="96" height="96" loading="lazy" /></div>
+            <div class="snapshot-id"><strong>Mohammad Roozdar</strong><a href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener">@Mohammad-Roozdar</a></div>
+            <a class="icon-btn" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" aria-label="GitHub profile" data-profile-link><svg class="icon icon-fill"><use href="#i-github"/></svg></a>
+          </div>
+          <p class="snapshot-bio" data-i18n="activity.bio">Backend developer interested in the C family, Pawn, PHP and open-source software.</p>
+          <div class="snapshot-stats">
+            <div><strong data-gh="repos">0</strong><span data-i18n="stats.repos">Repos</span></div>
+            <div><strong data-gh="stars">0</strong><span data-i18n="stats.stars">Stars</span></div>
+            <div><strong data-gh="followers">0</strong><span data-i18n="activity.followers">Followers</span></div>
+          </div>
+          <div class="lang-bar">
+            <div class="lang-bar-head"><span data-i18n="activity.languages">Languages</span><span id="langSummary">PHP 100%</span></div>
+            <div class="lang-track" id="langBar"></div>
+            <div class="lang-legend" id="langLegend"><span>—</span></div>
+          </div>
+          <div class="snapshot-rows">
+            <div><svg class="icon"><use href="#i-map-pin"/></svg><span data-i18n="activity.location">Bandar Abbas, Iran</span></div>
+            <div><svg class="icon"><use href="#i-clock"/></svg><span data-i18n="activity.localTime">Local time</span><strong class="mono" data-clock>--:--:--</strong><span class="tz" data-i18n="contact.timezone">GMT+3:30</span></div>
+            <div><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="activity.joined">Joined GitHub</span><strong data-gh="joined">Aug 2026</strong></div>
+          </div>
+          <a class="btn btn-ghost btn-block" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link><svg class="icon icon-fill"><use href="#i-github"/></svg><span data-i18n="activity.profile">Open GitHub profile</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div class="contact-orb orb-a" aria-hidden="true"></div>
+        <div class="contact-orb orb-b" aria-hidden="true"></div>
+        <div class="contact-grid-bg" aria-hidden="true"></div>
+        <span class="eyebrow eyebrow-center"><span class="eyebrow-num">04</span><span data-i18n="contact.eyebrow">Contact</span></span>
+        <h2 id="contactTitle" data-i18n-html="contact.title">Let's build something <span class="grad">players love.</span></h2>
+        <p data-i18n="contact.sub">Have a plugin idea, a server that needs a hand, or a bug that needs squashing? My GitHub inbox is always open.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" data-profile-link><svg class="icon icon-fill"><use href="#i-github"/></svg><span data-i18n="contact.cta">Start a conversation</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          <button class="btn btn-ghost" type="button" data-copy="https://github.com/Mohammad-Roozdar" data-copy-msg="toast.profileCopied"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="contact.copy">Copy profile link</span></button>
+        </div>
+        <div class="contact-meta">
+          <span><svg class="icon"><use href="#i-map-pin"/></svg><span data-i18n="contact.location">Bandar Abbas, Iran</span></span>
+          <span><svg class="icon"><use href="#i-clock"/></svg><span data-i18n="contact.localTime">Local time</span> <strong class="mono" data-clock>--:--:--</strong></span>
+          <span><span class="live-dot"></span><span data-i18n="contact.available">Open to collaboration</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Mohammad — home"><span class="brand-mark">M</span><span class="brand-text">Mohammad<span class="brand-dot">.</span></span></a>
+      <p data-i18n="footer.blurb">Backend developer working with C, C++, C#, Pawn and PHP. Exploring ideas and building in public.</p>
+      <div class="footer-socials">
+        <a class="icon-btn" href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener" aria-label="GitHub" data-profile-link><svg class="icon icon-fill"><use href="#i-github"/></svg></a>
+        <a class="icon-btn" href="https://github.com/Mohammad-Roozdar?tab=repositories" target="_blank" rel="noopener" aria-label="Public repositories"><svg class="icon"><use href="#i-code"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.navigate">Navigate</h4>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#activity" data-i18n="nav.activity">Activity</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.elsewhere">Elsewhere</h4>
+      <a href="https://github.com/Mohammad-Roozdar" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Mohammad-Roozdar?tab=repositories" target="_blank" rel="noopener" data-i18n="footer.repositories">Repositories</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="footer-col footer-press">
+      <h4 data-i18n="footer.press">Quick actions</h4>
+      <button class="press-btn palette-trigger" type="button"><svg class="icon"><use href="#i-command"/></svg><span data-i18n="footer.pressDesc">Open command palette</span><kbd data-kbd="palette">Ctrl K</kbd></button>
+      <p class="footer-note"><span class="live-dot"></span><span data-i18n="footer.dataNote">GitHub data synced live · cached for 5 minutes</span></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> Mohammad. <span data-i18n="footer.rights">All rights reserved.</span></span>
+    <span data-i18n="footer.built">Designed & built with vanilla HTML, CSS & JS.</span>
+    <a href="#top" class="back-top"><span data-i18n="footer.top">Back to top</span><svg class="icon"><use href="#i-arrow-up"/></svg></a>
+  </div>
+</footer>
+
+<div class="palette-overlay" id="paletteOverlay" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-labelledby="paletteInput">
+    <div class="palette-search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="palette.placeholder" placeholder="Search commands…" aria-label="Search commands" />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette-body" id="paletteList"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd><span data-i18n="palette.navHint">navigate</span></span>
+      <span><kbd>↵</kbd><span data-i18n="palette.selectHint">select</span></span>
+      <span><kbd>esc</kbd><span data-i18n="palette.closeHint">close</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+<script src="i18n.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
